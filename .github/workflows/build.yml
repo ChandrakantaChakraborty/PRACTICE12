@@ -1,4 +1,3 @@
-yaml
 name: Build Android APK
 
 on:
@@ -29,16 +28,9 @@ jobs:
           cp index.html www/
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets
-          
-          # নিচের লাইনে তোমার অ্যাপের নাম ও প্যাকেজ আইডি বদলে নেবে
-          npx cap init "Practice 12" "com.myname.practice12" --web-dir www
-          
-          # নিচের লাইনে শুধু 'MyNewApp'-এর জায়গায় তোমার রিপোজিটরির আসল নাম লিখবে
-          node -e 'const fs=require("fs"); const c=JSON.parse(fs.readFileSync("capacitor.config.json")); c.server={url:["https:/","chandrakantachakraborty.github.io","MyNewApp"].join("/"),cleartext:true}; fs.writeFileSync("capacitor.config.json",JSON.stringify(c,null,2));'
-          
+          npx cap init "Practice 12" "com.cktech.practice12" --web-dir www
+          node -e 'const fs=require("fs"); const c=JSON.parse(fs.readFileSync("capacitor.config.json")); c.server={url:["https:/","chandrakantachakraborty.github.io","PRACTICE12"].join("/"),cleartext:true}; fs.writeFileSync("capacitor.config.json",JSON.stringify(c,null,2));'
           npx cap add android
-          
-          # লোগো সেট করার কোড
           mkdir -p assets
           cp logo.png assets/icon.png
           npx capacitor-assets generate --android
@@ -54,4 +46,3 @@ jobs:
         with:
           name: Practice-12-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
-Use code with caution.
